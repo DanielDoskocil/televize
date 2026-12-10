@@ -22,8 +22,8 @@ msgid "Cancel"
 msgstr "Zrušit"
 
 msgctxt "#32010"
-msgid "Please switch to the Arctic Fuse 3 skin first."
-msgstr "Nejdřív zapněte vzhled Arctic Fuse 3."
+msgid "Please switch to the Arctic Fuse 2 or Arctic Fuse 3 skin first."
+msgstr "Nejdřív zapněte vzhled Arctic Fuse 2 nebo Arctic Fuse 3."
 
 msgctxt "#32011"
 msgid "Skin Variables is not installed, so the skin cannot save the rows."
@@ -68,3 +68,16 @@ msgstr "Obnova se nepovedla: {0}"
 msgctxt "#32034"
 msgid "The backup has been restored. The screen will reload in a moment."
 msgstr "Záloha je obnovená. Obrazovka se za chvíli znovu načte."
+
+msgctxt "#32024"
+msgid "Arctic Fuse 2: the home screen will switch to the Advanced layout (categories + spotlight), otherwise the banner would not be shown."
+msgstr "Arctic Fuse 2: domovská obrazovka se přepne na rozvržení Advanced (s kategoriemi a spotlightem), jinak by se banner nezobrazil."
+
+msgctxt "#32035"
+msgid "There is no backup for the skin {0} yet."
+msgstr "Pro vzhled {0} zatím žádná záloha není."
+
+msgctxt "#32036"
+msgid "This backup belongs to another skin, so it cannot be restored."
+msgstr "Tato záloha patří jinému vzhledu, proto ji nelze obnovit."
+

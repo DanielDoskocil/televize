@@ -1,10 +1,14 @@
-Řady na domovské obrazovce a úvodní banner (spotlight) hubu Home / CzTor.
-Po instalaci je lze kdykoli změnit v nastavení vzhledu
-(Customise shortcuts / widgets, nebo Hubs → Spotlight) nebo úpravou tohoto JSON
-a opětovným spuštěním doplňku.
-Cesty začínající plugin://script.skinvariables/?info=get_filter_dir skrývají ovládací
-položky (Pokročilý filtr, Další stránka, u Dabovaných i Hledat) z řádku s novinkami
-a dabovanými filmy. Populární a ostatní řádky jdou přímo na zdroj; u Populárních
-CZtor dlaždici filtru nepřidává.
-Od verze 1.0.2 je spotlight i první řada Populární (trending.movie.quarter).
-Řada Tip na večer je odebraná.
+Řady na domovské obrazovce a úvodní banner (spotlight) pro Arctic Fuse 2 a Arctic Fuse 3.
+Doplněk podle aktivního vzhledu (xbmc.getSkinDir) vybere podsložku:
+- skin.arctic.fuse.3/skinvariables-shortcut-homewidgets.json  (řady AF3)
+  Banner AF3: skin stringy HomeSwitcher.<hub>.Spotlight.Path|Target|Label
+- skin.arctic.fuse.2/skinvariables-shortcut-sidemenu.json     (kategorie + řady AF2)
+  Banner AF2: klíče spotlight_path / spotlight_target / spotlight_label / spotlight_limit
+  u kategorie v tomtéž souboru, plus záložní skin stringy Hub.<hub>.Spotlight.*
+  Spotlight se v AF2 zobrazuje jen v rozvržení Advanced, proto doplněk vypne
+  Hub.<hub>.DisableSubmenu a Hub.<hub>.DisableSpotlight.
+  Pokud je domovská obrazovka nahrazená hubem (Hub.Home.ReplaceWindow = 110x),
+  soubor se před zkopírováním přejmenuje na skinvariables-shortcut-110xmenu.json.
+Limit položek v AF2: widget_limit / spotlight_limit = 20.
+Zálohy: addon_data/script.arnost.homelayout/backups/<skin>/[<uživatel>/]<čas>/
+Starší zálohy 1.0.x leží přímo v backups/<čas>/ a nabízejí se jen pro AF3.

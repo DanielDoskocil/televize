@@ -22,8 +22,8 @@ msgid "Cancel"
 msgstr "Cancel"
 
 msgctxt "#32010"
-msgid "Please switch to the Arctic Fuse 3 skin first."
-msgstr "Please switch to the Arctic Fuse 3 skin first."
+msgid "Please switch to the Arctic Fuse 2 or Arctic Fuse 3 skin first."
+msgstr "Please switch to the Arctic Fuse 2 or Arctic Fuse 3 skin first."
 
 msgctxt "#32011"
 msgid "Skin Variables is not installed, so the skin cannot save the rows."
@@ -68,3 +68,16 @@ msgstr "Restore failed: {0}"
 msgctxt "#32034"
 msgid "The backup has been restored. The screen will reload in a moment."
 msgstr "The backup has been restored. The screen will reload in a moment."
+
+msgctxt "#32024"
+msgid "Arctic Fuse 2: the home screen will switch to the Advanced layout (categories + spotlight), otherwise the banner would not be shown."
+msgstr "Arctic Fuse 2: the home screen will switch to the Advanced layout (categories + spotlight), otherwise the banner would not be shown."
+
+msgctxt "#32035"
+msgid "There is no backup for the skin {0} yet."
+msgstr "There is no backup for the skin {0} yet."
+
+msgctxt "#32036"
+msgid "This backup belongs to another skin, so it cannot be restored."
+msgstr "This backup belongs to another skin, so it cannot be restored."
+

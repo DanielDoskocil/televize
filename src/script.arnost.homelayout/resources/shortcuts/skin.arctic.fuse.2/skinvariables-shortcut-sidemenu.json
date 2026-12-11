@@ -28,7 +28,7 @@
             {
                 "label": "Novinky – filmy",
                 "icon": "",
-                "path": "plugin://script.skinvariables/?info=get_filter_dir&library=video&exclude_key=title&exclude_value=Pokro%C4%8Dil%C3%BD%20filtr%20%2F%20Dal%C5%A1%C3%AD%20str%C3%A1nka&&plugin://plugin.video.cztor/?action=browse&section=news&media=movie",
+                "path": "plugin://script.skinvariables/?info=get_filter_dir&library=video&exclude_key=title&exclude_value=Pokro%C4%8Dil%C3%BD%20filtr%20%2F%20Dal%C5%A1%C3%AD%20str%C3%A1nka%20%2F%20Trailery%20z%20tohoto%20v%C3%BDb%C4%9Bru&&plugin://plugin.video.cztor/?action=browse&section=news&media=movie",
                 "target": "videos",
                 "widget_style": "Poster",
                 "widget_limit": "20"
@@ -36,7 +36,7 @@
             {
                 "label": "Novinky – seriály",
                 "icon": "",
-                "path": "plugin://script.skinvariables/?info=get_filter_dir&library=video&exclude_key=title&exclude_value=Pokro%C4%8Dil%C3%BD%20filtr%20%2F%20Dal%C5%A1%C3%AD%20str%C3%A1nka&&plugin://plugin.video.cztor/?action=browse&section=news&media=episode",
+                "path": "plugin://script.skinvariables/?info=get_filter_dir&library=video&exclude_key=title&exclude_value=Pokro%C4%8Dil%C3%BD%20filtr%20%2F%20Dal%C5%A1%C3%AD%20str%C3%A1nka%20%2F%20Trailery%20z%20tohoto%20v%C3%BDb%C4%9Bru&&plugin://plugin.video.cztor/?action=browse&section=news&media=episode",
                 "target": "videos",
                 "widget_style": "Poster",
                 "widget_limit": "20"
@@ -44,7 +44,7 @@
             {
                 "label": "Dabované",
                 "icon": "",
-                "path": "plugin://script.skinvariables/?info=get_filter_dir&library=video&exclude_key=title&exclude_value=Pokro%C4%8Dil%C3%BD%20filtr%20%2F%20Dal%C5%A1%C3%AD%20str%C3%A1nka%20%2F%20Hledat&&plugin://plugin.video.cztor/?action=browse&section=movies&audio=dub&sort=newest",
+                "path": "plugin://script.skinvariables/?info=get_filter_dir&library=video&exclude_key=title&exclude_value=Pokro%C4%8Dil%C3%BD%20filtr%20%2F%20Dal%C5%A1%C3%AD%20str%C3%A1nka%20%2F%20Hledat%20%2F%20Trailery%20z%20tohoto%20v%C3%BDb%C4%9Bru&&plugin://plugin.video.cztor/?action=browse&section=movies&audio=dub&sort=newest",
                 "target": "videos",
                 "widget_style": "Poster",
                 "widget_limit": "20"

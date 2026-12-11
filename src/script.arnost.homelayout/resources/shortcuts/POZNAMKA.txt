@@ -12,3 +12,10 @@ Doplněk podle aktivního vzhledu (xbmc.getSkinDir) vybere podsložku:
 Limit položek v AF2: widget_limit / spotlight_limit = 20.
 Zálohy: addon_data/script.arnost.homelayout/backups/<skin>/[<uživatel>/]<čas>/
 Starší zálohy 1.0.x leží přímo v backups/<čas>/ a nabízejí se jen pro AF3.
+
+Od verze 1.1.1 skrývají řádky Novinky – filmy, Novinky – seriály a Dabované také
+položku „Trailery z tohoto výběru“ (CZtor 0.1.65+, action=trailers, jen sekce
+movies, shows a news). Filtr porovnává název (exclude_key=title), hodnoty jsou
+oddělené „ / “. Populární (trending), Pokračovat ve sledování (continue),
+Pro děti (collection) a spotlight (Populární) tuto položku od CZtoru nedostávají,
+proto zůstávají přímé.

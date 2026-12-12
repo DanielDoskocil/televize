@@ -1,8 +1,8 @@
 [
     {
         "label": "CzTor",
-        "icon": "",
-        "path": "",
+        "icon": "special://home/addons/plugin.video.cztor/icon.png",
+        "path": "plugin://plugin.video.cztor/",
         "target": "videos",
         "spotlight_label": "Populární",
         "spotlight_path": "plugin://plugin.video.cztor/?action=browse&section=trending.movie.quarter",

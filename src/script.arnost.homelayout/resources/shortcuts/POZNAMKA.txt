@@ -19,3 +19,10 @@ movies, shows a news). Filtr porovnává název (exclude_key=title), hodnoty jso
 oddělené „ / “. Populární (trending), Pokračovat ve sledování (continue),
 Pro děti (collection) a spotlight (Populární) tuto položku od CZtoru nedostávají,
 proto zůstávají přímé.
+
+Od verze 1.2.1 má kategorie „CzTor“ v AF2 ikonu CZtoru
+(special://home/addons/plugin.video.cztor/icon.png) a cestu plugin://plugin.video.cztor/,
+takže místo prázdného bílého kolečka vedle lupy je ikona CZtoru a kliknutí otevře CZtor.
+Kolečko nejde skrýt: horní řada kategorií se v AF2 ukazuje právě v rozvržení Advanced
+(Hub_Categories jen když !is_homemenu, is_homemenu = Hub.Home.DisableSubmenu), a jen
+v něm je spotlight. Kategorie navíc nese spotlight i řady.

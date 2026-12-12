@@ -518,6 +518,215 @@ def restore_backup(profile):
     )
 
 
+
+# ---------------------------------------------------------------- CZtor subtitles
+
+CZTOR_ID = "plugin.video.cztor"
+CZTOR_SUB_1 = "playback.preferred_subtitles_1"
+CZTOR_SUB_2 = "playback.preferred_subtitles_2"
+KODI_SUBTITLE_LANGUAGE = "locale.subtitlelanguage"
+# Kodi 21 stores "Forced only" as "forced_only" (LangInfo.cpp, option 13207).
+FORCED_ONLY = "forced_only"
+SUB_NONE = "NONE"
+# CZtor uploads local setting changes about every 15 s (settings_sync.py).
+SYNC_WAIT_SECONDS = 20
+
+
+def jsonrpc(method, params):
+    request = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params}
+    try:
+        answer = json.loads(xbmc.executeJSONRPC(json.dumps(request)) or "{}")
+    except Exception:
+        return None
+    if not isinstance(answer, dict) or "error" in answer:
+        return None
+    return answer.get("result")
+
+
+def kodi_subtitle_language():
+    result = jsonrpc("Settings.GetSettingValue", {"setting": KODI_SUBTITLE_LANGUAGE})
+    if isinstance(result, dict) and "value" in result:
+        return str(result.get("value") or "")
+    return None
+
+
+def set_kodi_subtitle_language(value):
+    result = jsonrpc(
+        "Settings.SetSettingValue", {"setting": KODI_SUBTITLE_LANGUAGE, "value": value}
+    )
+    return result is True and kodi_subtitle_language() == value
+
+
+def kodi_subtitle_label(value):
+    if value is None:
+        return loc(32049, "nelze zjistit")
+    labels = {
+        "forced_only": loc(32045, "Pouze vynucené"),
+        "none": loc(32046, "Žádné"),
+        "original": loc(32047, "Původní jazyk"),
+        "default": loc(32048, "Jazyk uživatelského rozhraní"),
+    }
+    return labels.get(value.lower(), value)
+
+
+def cztor_sub_label(value):
+    value = (value or "").strip()
+    if not value:
+        return loc(32044, "není nastaveno")
+    if value.upper() == SUB_NONE:
+        return loc(32046, "Žádné")
+    return value.upper()
+
+
+def read_cztor_subs(cztor):
+    return (
+        (cztor.getSetting(CZTOR_SUB_1) or "").strip(),
+        (cztor.getSetting(CZTOR_SUB_2) or "").strip(),
+    )
+
+
+def is_none(value):
+    return (value or "").strip().upper() == SUB_NONE
+
+
+def write_cztor_subs(cztor, first, second):
+    cztor.setSetting(CZTOR_SUB_1, first)
+    cztor.setSetting(CZTOR_SUB_2, second)
+    return read_cztor_subs(cztor)
+
+
+def wait_for_sync(seconds):
+    """Wait with a progress dialog. Returns False if the user cancelled."""
+    progress = xbmcgui.DialogProgress()
+    progress.create(
+        loc(32040, "Automatické titulky CZtoru"),
+        loc(32060, "Čekám {0} s, jestli CZtor změnu uloží a nevrátí ji zpět…").format(seconds),
+    )
+    try:
+        for elapsed in range(seconds * 2):
+            if progress.iscanceled():
+                return False
+            progress.update(int(elapsed * 100 / (seconds * 2)))
+            xbmc.sleep(500)
+    finally:
+        progress.close()
+    return True
+
+
+def cztor_subtitles():
+    title = loc(32040, "Automatické titulky CZtoru")
+    try:
+        cztor = xbmcaddon.Addon(CZTOR_ID)
+    except Exception:
+        cztor = None
+    if cztor is None:
+        dialog().ok(title, loc(32041, "Doplněk CZtor není nainstalovaný, není co nastavovat."))
+        return
+
+    first, second = read_cztor_subs(cztor)
+    kodi_value = kodi_subtitle_language()
+    state = loc(
+        32042,
+        "CZtor – Preferované titulky #1: {0}\nCZtor – Preferované titulky #2: {1}\nKodi – Upřednostňovaný jazyk titulků: {2}",
+    ).format(cztor_sub_label(first), cztor_sub_label(second), kodi_subtitle_label(kodi_value))
+
+    both_none = is_none(first) and is_none(second)
+    options = []
+    if not both_none:
+        options.append(("off", loc(32043, "Vypnout automatické titulky (nastavit „Žádné“)")))
+    else:
+        state += "\n\n" + loc(32050, "CZtor už automatické titulky nezapíná.")
+    if kodi_value is not None and kodi_value.lower() != FORCED_ONLY:
+        options.append(("forced", loc(32051, "Nastavit v Kodi „Pouze vynucené“")))
+    if not (first.upper() == "CZ" and second.upper() == "SK"):
+        options.append(("restore", loc(32052, "Vrátit původní nastavení CZtoru (CZ / SK)")))
+    options.append(("cancel", loc(32003, "Zrušit")))
+
+    # Show the values that were read (confirms what CZtor really has saved).
+    dialog().ok(title, state)
+    choice = dialog().select(title, [label for _key, label in options])
+    if choice < 0 or options[choice][0] == "cancel":
+        return
+    action = options[choice][0]
+
+    if action == "forced":
+        if set_kodi_subtitle_language(FORCED_ONLY):
+            dialog().ok(title, loc(32053, "Kodi má teď „Upřednostňovaný jazyk titulků“ nastavený na „Pouze vynucené“."))
+        else:
+            dialog().ok(title, loc(32054, "Kodi se nepodařilo přepnout na „Pouze vynucené“. Nastavte to ručně: Nastavení → Přehrávač → Jazyk."))
+        return
+
+    if action == "restore":
+        if not dialog().yesno(
+            title,
+            state + "\n\n" + loc(32055, "Vrátit „Preferované titulky #1“ na CZ a „Preferované titulky #2“ na SK? CZtor pak bude znovu sám zapínat české titulky."),
+        ):
+            return
+        got = write_cztor_subs(cztor, "CZ", "SK")
+        if got == ("CZ", "SK"):
+            dialog().ok(title, loc(32056, "Vráceno: Preferované titulky #1 = CZ, #2 = SK."))
+        else:
+            dialog().ok(title, loc(32057, "Vrácení se nepovedlo, teď je nastaveno: #1 = {0}, #2 = {1}.").format(*[cztor_sub_label(v) for v in got]))
+        return
+
+    # action == "off"
+    if not dialog().yesno(
+        title,
+        state + "\n\n" + loc(32058, "Nastavit obojí „Preferované titulky“ v CZtoru na „Žádné“? Pak se samy zapnou jen vynucené titulky, pokud je film má a Kodi je má na „Pouze vynucené“."),
+    ):
+        return
+    got = write_cztor_subs(cztor, SUB_NONE, SUB_NONE)
+    if not (is_none(got[0]) and is_none(got[1])):
+        dialog().ok(
+            title,
+            loc(32059, "Zápis se nepovedl, teď je nastaveno: #1 = {0}, #2 = {1}.").format(
+                cztor_sub_label(got[0]), cztor_sub_label(got[1])
+            ),
+        )
+        return
+
+    kodi_note = ""
+    kodi_value = kodi_subtitle_language()
+    if kodi_value is not None and kodi_value.lower() != FORCED_ONLY:
+        if dialog().yesno(
+            title,
+            loc(32061, "Kodi má „Upřednostňovaný jazyk titulků“ nastavený na „{0}“. Přepnout na „Pouze vynucené“? Jinak se mohou samy zapínat plné titulky.").format(
+                kodi_subtitle_label(kodi_value)
+            ),
+        ):
+            if set_kodi_subtitle_language(FORCED_ONLY):
+                kodi_note = loc(32062, "Kodi: přepnuto na „Pouze vynucené“.")
+            else:
+                kodi_note = loc(32054, "Kodi se nepodařilo přepnout na „Pouze vynucené“. Nastavte to ručně: Nastavení → Přehrávač → Jazyk.")
+        else:
+            kodi_note = loc(32063, "Kodi zůstalo na „{0}“ – pro vynucené titulky nastavte „Pouze vynucené“.").format(
+                kodi_subtitle_label(kodi_value)
+            )
+    elif kodi_value is None:
+        kodi_note = loc(32064, "Nastavení titulků v Kodi se nepodařilo zjistit. Zkontrolujte: Nastavení → Přehrávač → Jazyk → Upřednostňovaný jazyk titulků → Pouze vynucené.")
+    else:
+        kodi_note = loc(32065, "Kodi: „Pouze vynucené“ je nastavené.")
+
+    summary = loc(32066, "Hotovo: CZtor má Preferované titulky #1 i #2 na „Žádné“ (ověřeno).")
+    if wait_for_sync(SYNC_WAIT_SECONDS):
+        again = read_cztor_subs(cztor)
+        if is_none(again[0]) and is_none(again[1]):
+            summary += "\n" + loc(32067, "Po {0} s je nastavení stále „Žádné“, CZtor ho nevrátil.").format(SYNC_WAIT_SECONDS)
+        else:
+            # Sync pulled the account value back. Write NONE once more so the
+            # next upload carries NONE to the account.
+            again = write_cztor_subs(cztor, SUB_NONE, SUB_NONE)
+            if is_none(again[0]) and is_none(again[1]):
+                summary += "\n" + loc(32068, "CZtor nastavení mezitím vrátil, znovu jsem nastavil „Žádné“. Spusťte tuto položku za chvíli znovu a zkontrolujte, že tam „Žádné“ zůstalo.")
+            else:
+                summary += "\n" + loc(32069, "CZtor nastavení vrátil a znovu nastavit se nepovedlo: #1 = {0}, #2 = {1}.").format(
+                    cztor_sub_label(again[0]), cztor_sub_label(again[1])
+                )
+    if kodi_note:
+        summary += "\n" + kodi_note
+    dialog().ok(title, summary)
+
+
 def main():
     profile = detect_profile()
     title = loc(32000, "Rozvržení")
@@ -525,12 +734,19 @@ def main():
         title = "{0} – {1}".format(title, profile.name)
     choice = dialog().select(
         title,
-        [loc(32001, "Použít rozvržení"), loc(32002, "Obnovit zálohu"), loc(32003, "Zrušit")],
+        [
+            loc(32001, "Použít rozvržení"),
+            loc(32002, "Obnovit zálohu"),
+            loc(32004, "Vypnout automatické titulky CZtoru"),
+            loc(32003, "Zrušit"),
+        ],
     )
     if choice == 0:
         apply_layout(profile)
     elif choice == 1:
         restore_backup(profile)
+    elif choice == 2:
+        cztor_subtitles()
 
 
 if __name__ == "__main__":

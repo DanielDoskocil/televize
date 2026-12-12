@@ -81,3 +81,126 @@ msgctxt "#32036"
 msgid "This backup belongs to another skin, so it cannot be restored."
 msgstr "This backup belongs to another skin, so it cannot be restored."
 
+msgctxt "#32004"
+msgid "Turn off CZtor automatic subtitles"
+msgstr "Turn off CZtor automatic subtitles"
+
+msgctxt "#32040"
+msgid "CZtor automatic subtitles"
+msgstr "CZtor automatic subtitles"
+
+msgctxt "#32041"
+msgid "The CZtor add-on is not installed, there is nothing to set."
+msgstr "The CZtor add-on is not installed, there is nothing to set."
+
+msgctxt "#32042"
+msgid "CZtor – Preferred subtitles #1: {0}\nCZtor – Preferred subtitles #2: {1}\nKodi – Preferred subtitle language: {2}"
+msgstr "CZtor – Preferred subtitles #1: {0}\nCZtor – Preferred subtitles #2: {1}\nKodi – Preferred subtitle language: {2}"
+
+msgctxt "#32043"
+msgid "Turn off automatic subtitles (set \"None\")"
+msgstr "Turn off automatic subtitles (set \"None\")"
+
+msgctxt "#32044"
+msgid "not set"
+msgstr "not set"
+
+msgctxt "#32045"
+msgid "Forced only"
+msgstr "Forced only"
+
+msgctxt "#32046"
+msgid "None"
+msgstr "None"
+
+msgctxt "#32047"
+msgid "Original language"
+msgstr "Original language"
+
+msgctxt "#32048"
+msgid "User interface language"
+msgstr "User interface language"
+
+msgctxt "#32049"
+msgid "unknown"
+msgstr "unknown"
+
+msgctxt "#32050"
+msgid "CZtor no longer turns subtitles on automatically."
+msgstr "CZtor no longer turns subtitles on automatically."
+
+msgctxt "#32051"
+msgid "Set Kodi to \"Forced only\""
+msgstr "Set Kodi to \"Forced only\""
+
+msgctxt "#32052"
+msgid "Restore CZtor defaults (CZ / SK)"
+msgstr "Restore CZtor defaults (CZ / SK)"
+
+msgctxt "#32053"
+msgid "Kodi \"Preferred subtitle language\" is now \"Forced only\"."
+msgstr "Kodi \"Preferred subtitle language\" is now \"Forced only\"."
+
+msgctxt "#32054"
+msgid "Kodi could not be switched to \"Forced only\". Set it manually: Settings → Player → Language."
+msgstr "Kodi could not be switched to \"Forced only\". Set it manually: Settings → Player → Language."
+
+msgctxt "#32055"
+msgid "Set \"Preferred subtitles #1\" back to CZ and \"Preferred subtitles #2\" back to SK? CZtor will then turn Czech subtitles on by itself again."
+msgstr "Set \"Preferred subtitles #1\" back to CZ and \"Preferred subtitles #2\" back to SK? CZtor will then turn Czech subtitles on by itself again."
+
+msgctxt "#32056"
+msgid "Restored: Preferred subtitles #1 = CZ, #2 = SK."
+msgstr "Restored: Preferred subtitles #1 = CZ, #2 = SK."
+
+msgctxt "#32057"
+msgid "Restore failed, currently set: #1 = {0}, #2 = {1}."
+msgstr "Restore failed, currently set: #1 = {0}, #2 = {1}."
+
+msgctxt "#32058"
+msgid "Set both CZtor \"Preferred subtitles\" to \"None\"? Then only forced subtitles will start by themselves, if the film has them and Kodi is set to \"Forced only\"."
+msgstr "Set both CZtor \"Preferred subtitles\" to \"None\"? Then only forced subtitles will start by themselves, if the film has them and Kodi is set to \"Forced only\"."
+
+msgctxt "#32059"
+msgid "Writing failed, currently set: #1 = {0}, #2 = {1}."
+msgstr "Writing failed, currently set: #1 = {0}, #2 = {1}."
+
+msgctxt "#32060"
+msgid "Waiting {0} s to see whether CZtor keeps the change…"
+msgstr "Waiting {0} s to see whether CZtor keeps the change…"
+
+msgctxt "#32061"
+msgid "Kodi \"Preferred subtitle language\" is set to \"{0}\". Switch it to \"Forced only\"? Otherwise full subtitles may start by themselves."
+msgstr "Kodi \"Preferred subtitle language\" is set to \"{0}\". Switch it to \"Forced only\"? Otherwise full subtitles may start by themselves."
+
+msgctxt "#32062"
+msgid "Kodi: switched to \"Forced only\"."
+msgstr "Kodi: switched to \"Forced only\"."
+
+msgctxt "#32063"
+msgid "Kodi stays on \"{0}\" – for forced subtitles set \"Forced only\"."
+msgstr "Kodi stays on \"{0}\" – for forced subtitles set \"Forced only\"."
+
+msgctxt "#32064"
+msgid "Could not read the Kodi subtitle setting. Check: Settings → Player → Language → Preferred subtitle language → Forced only."
+msgstr "Could not read the Kodi subtitle setting. Check: Settings → Player → Language → Preferred subtitle language → Forced only."
+
+msgctxt "#32065"
+msgid "Kodi: \"Forced only\" is set."
+msgstr "Kodi: \"Forced only\" is set."
+
+msgctxt "#32066"
+msgid "Done: CZtor Preferred subtitles #1 and #2 are \"None\" (verified)."
+msgstr "Done: CZtor Preferred subtitles #1 and #2 are \"None\" (verified)."
+
+msgctxt "#32067"
+msgid "After {0} s the setting is still \"None\", CZtor did not revert it."
+msgstr "After {0} s the setting is still \"None\", CZtor did not revert it."
+
+msgctxt "#32068"
+msgid "CZtor reverted the setting meanwhile, so I set \"None\" again. Run this item again in a moment and check that \"None\" stayed."
+msgstr "CZtor reverted the setting meanwhile, so I set \"None\" again. Run this item again in a moment and check that \"None\" stayed."
+
+msgctxt "#32069"
+msgid "CZtor reverted the setting and setting it again failed: #1 = {0}, #2 = {1}."
+msgstr "CZtor reverted the setting and setting it again failed: #1 = {0}, #2 = {1}."

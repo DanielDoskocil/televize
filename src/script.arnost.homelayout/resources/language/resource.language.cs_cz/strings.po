@@ -81,3 +81,126 @@ msgctxt "#32036"
 msgid "This backup belongs to another skin, so it cannot be restored."
 msgstr "Tato záloha patří jinému vzhledu, proto ji nelze obnovit."
 
+msgctxt "#32004"
+msgid "Turn off CZtor automatic subtitles"
+msgstr "Vypnout automatické titulky CZtoru"
+
+msgctxt "#32040"
+msgid "CZtor automatic subtitles"
+msgstr "Automatické titulky CZtoru"
+
+msgctxt "#32041"
+msgid "The CZtor add-on is not installed, there is nothing to set."
+msgstr "Doplněk CZtor není nainstalovaný, není co nastavovat."
+
+msgctxt "#32042"
+msgid "CZtor – Preferred subtitles #1: {0}\nCZtor – Preferred subtitles #2: {1}\nKodi – Preferred subtitle language: {2}"
+msgstr "CZtor – Preferované titulky #1: {0}\nCZtor – Preferované titulky #2: {1}\nKodi – Upřednostňovaný jazyk titulků: {2}"
+
+msgctxt "#32043"
+msgid "Turn off automatic subtitles (set \"None\")"
+msgstr "Vypnout automatické titulky (nastavit „Žádné“)"
+
+msgctxt "#32044"
+msgid "not set"
+msgstr "není nastaveno"
+
+msgctxt "#32045"
+msgid "Forced only"
+msgstr "Pouze vynucené"
+
+msgctxt "#32046"
+msgid "None"
+msgstr "Žádné"
+
+msgctxt "#32047"
+msgid "Original language"
+msgstr "Původní jazyk"
+
+msgctxt "#32048"
+msgid "User interface language"
+msgstr "Jazyk uživatelského rozhraní"
+
+msgctxt "#32049"
+msgid "unknown"
+msgstr "nelze zjistit"
+
+msgctxt "#32050"
+msgid "CZtor no longer turns subtitles on automatically."
+msgstr "CZtor už automatické titulky nezapíná."
+
+msgctxt "#32051"
+msgid "Set Kodi to \"Forced only\""
+msgstr "Nastavit v Kodi „Pouze vynucené“"
+
+msgctxt "#32052"
+msgid "Restore CZtor defaults (CZ / SK)"
+msgstr "Vrátit původní nastavení CZtoru (CZ / SK)"
+
+msgctxt "#32053"
+msgid "Kodi \"Preferred subtitle language\" is now \"Forced only\"."
+msgstr "Kodi má teď „Upřednostňovaný jazyk titulků“ nastavený na „Pouze vynucené“."
+
+msgctxt "#32054"
+msgid "Kodi could not be switched to \"Forced only\". Set it manually: Settings → Player → Language."
+msgstr "Kodi se nepodařilo přepnout na „Pouze vynucené“. Nastavte to ručně: Nastavení → Přehrávač → Jazyk."
+
+msgctxt "#32055"
+msgid "Set \"Preferred subtitles #1\" back to CZ and \"Preferred subtitles #2\" back to SK? CZtor will then turn Czech subtitles on by itself again."
+msgstr "Vrátit „Preferované titulky #1“ na CZ a „Preferované titulky #2“ na SK? CZtor pak bude znovu sám zapínat české titulky."
+
+msgctxt "#32056"
+msgid "Restored: Preferred subtitles #1 = CZ, #2 = SK."
+msgstr "Vráceno: Preferované titulky #1 = CZ, #2 = SK."
+
+msgctxt "#32057"
+msgid "Restore failed, currently set: #1 = {0}, #2 = {1}."
+msgstr "Vrácení se nepovedlo, teď je nastaveno: #1 = {0}, #2 = {1}."
+
+msgctxt "#32058"
+msgid "Set both CZtor \"Preferred subtitles\" to \"None\"? Then only forced subtitles will start by themselves, if the film has them and Kodi is set to \"Forced only\"."
+msgstr "Nastavit obojí „Preferované titulky“ v CZtoru na „Žádné“? Pak se samy zapnou jen vynucené titulky, pokud je film má a Kodi je má na „Pouze vynucené“."
+
+msgctxt "#32059"
+msgid "Writing failed, currently set: #1 = {0}, #2 = {1}."
+msgstr "Zápis se nepovedl, teď je nastaveno: #1 = {0}, #2 = {1}."
+
+msgctxt "#32060"
+msgid "Waiting {0} s to see whether CZtor keeps the change…"
+msgstr "Čekám {0} s, jestli CZtor změnu uloží a nevrátí ji zpět…"
+
+msgctxt "#32061"
+msgid "Kodi \"Preferred subtitle language\" is set to \"{0}\". Switch it to \"Forced only\"? Otherwise full subtitles may start by themselves."
+msgstr "Kodi má „Upřednostňovaný jazyk titulků“ nastavený na „{0}“. Přepnout na „Pouze vynucené“? Jinak se mohou samy zapínat plné titulky."
+
+msgctxt "#32062"
+msgid "Kodi: switched to \"Forced only\"."
+msgstr "Kodi: přepnuto na „Pouze vynucené“."
+
+msgctxt "#32063"
+msgid "Kodi stays on \"{0}\" – for forced subtitles set \"Forced only\"."
+msgstr "Kodi zůstalo na „{0}“ – pro vynucené titulky nastavte „Pouze vynucené“."
+
+msgctxt "#32064"
+msgid "Could not read the Kodi subtitle setting. Check: Settings → Player → Language → Preferred subtitle language → Forced only."
+msgstr "Nastavení titulků v Kodi se nepodařilo zjistit. Zkontrolujte: Nastavení → Přehrávač → Jazyk → Upřednostňovaný jazyk titulků → Pouze vynucené."
+
+msgctxt "#32065"
+msgid "Kodi: \"Forced only\" is set."
+msgstr "Kodi: „Pouze vynucené“ je nastavené."
+
+msgctxt "#32066"
+msgid "Done: CZtor Preferred subtitles #1 and #2 are \"None\" (verified)."
+msgstr "Hotovo: CZtor má Preferované titulky #1 i #2 na „Žádné“ (ověřeno)."
+
+msgctxt "#32067"
+msgid "After {0} s the setting is still \"None\", CZtor did not revert it."
+msgstr "Po {0} s je nastavení stále „Žádné“, CZtor ho nevrátil."
+
+msgctxt "#32068"
+msgid "CZtor reverted the setting meanwhile, so I set \"None\" again. Run this item again in a moment and check that \"None\" stayed."
+msgstr "CZtor nastavení mezitím vrátil, znovu jsem nastavil „Žádné“. Spusťte tuto položku za chvíli znovu a zkontrolujte, že tam „Žádné“ zůstalo."
+
+msgctxt "#32069"
+msgid "CZtor reverted the setting and setting it again failed: #1 = {0}, #2 = {1}."
+msgstr "CZtor nastavení vrátil a znovu nastavit se nepovedlo: #1 = {0}, #2 = {1}."
